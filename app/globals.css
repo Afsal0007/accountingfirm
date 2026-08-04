@@ -39,11 +39,6 @@
   --shadow-soft: 0 24px 60px -30px oklch(0.2 0.02 80 / 0.45);
 }
 
-/*
- * Design tokens — ported 1:1 from the reference site so the new build
- * keeps the same warm/gold look. Change these values to re-skin the
- * site for a different client without touching component code.
- */
 :root {
   --radius: 0.625rem;
   --background: oklch(0.985 0.005 95);
@@ -77,9 +72,33 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

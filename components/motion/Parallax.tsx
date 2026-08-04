@@ -61,7 +61,7 @@ export function Parallax({
   );
 
   return (
-    <div ref={wrapperRef} className={cn("relative overflow-hidden", className)}>
+    <div ref={wrapperRef} className={cn("relative", className)}>
       <div ref={innerRef} className="will-change-transform">
         {children}
       </div>

@@ -2,93 +2,135 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
+import { ArrowRight, Phone } from "lucide-react";
 import { gsap, EASE_OUT } from "@/lib/gsap";
 import { MotionLink } from "@/components/motion/MotionLink";
 import { Parallax } from "@/components/motion/Parallax";
 import { ScrollAnimate } from "@/components/motion/ScrollAnimate";
-import { siteContent } from "@/content/placeholder";
 
 export function Hero() {
+  const rootRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const { hero } = siteContent;
+  const glowRef = useRef<HTMLDivElement>(null);
+  const mobileImgRef = useRef<HTMLImageElement>(null);
+  const desktopImgRef = useRef<HTMLImageElement>(null);
 
   useGSAP(
     () => {
-      if (!headingRef.current) return;
-      gsap.fromTo(
-        headingRef.current,
-        { opacity: 0, y: 40, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: EASE_OUT },
-      );
+      if (!rootRef.current) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduced) {
+        gsap.set([headingRef.current, glowRef.current, mobileImgRef.current, desktopImgRef.current], {
+          clearProps: "all",
+          opacity: 1,
+        });
+        return;
+      }
+
+      if (headingRef.current) {
+        gsap.fromTo(
+          headingRef.current,
+          { opacity: 0, y: 40, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.8, delay: 0.1, ease: EASE_OUT },
+        );
+      }
+
+      if (glowRef.current) {
+        gsap.fromTo(
+          glowRef.current,
+          { opacity: 0, scale: 0.85 },
+          { opacity: 1, scale: 1, duration: 0.9, ease: EASE_OUT },
+        );
+      }
+
+      const imgs = [mobileImgRef.current, desktopImgRef.current].filter(Boolean);
+      if (imgs.length) {
+        gsap.fromTo(
+          imgs,
+          { opacity: 0, y: 50 },
+          { opacity: 1, y: 0, duration: 0.9, delay: 0.15, ease: EASE_OUT },
+        );
+      }
     },
-    { scope: headingRef },
+    { scope: rootRef },
   );
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-6 pt-12 pb-8 lg:px-12">
-      <div className="grid items-end gap-8 lg:grid-cols-[1fr_1.35fr]">
-        <ScrollAnimate y={24} className="max-w-xs">
-          <p className="text-sm leading-relaxed text-muted-foreground">{hero.eyebrow}</p>
-        </ScrollAnimate>
+    <section ref={rootRef} className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-brand/8 via-background to-background" />
 
-        <div>
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pt-10 pb-4 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pt-16">
+        <div className="relative z-10 max-w-[62%] sm:max-w-[58%] lg:max-w-none">
+          <ScrollAnimate y={20} duration={0.5}>
+            <span className="inline-flex rounded-full bg-brand/15 px-4 py-2 text-[0.65rem] font-semibold tracking-[0.2em] text-brand-strong uppercase sm:px-5 sm:text-xs">
+              Chartered Accountants · London
+            </span>
+          </ScrollAnimate>
+
           <h1
             ref={headingRef}
-            className="font-display text-[2.75rem] leading-[0.95] font-semibold tracking-tight text-foreground sm:text-6xl lg:text-7xl"
+            className="mt-6 font-display text-[2rem] leading-[1.05] font-bold tracking-tight text-foreground will-change-transform sm:text-5xl lg:text-[4.2rem]"
           >
-            <span className="text-brand">{hero.headingPrefix}</span> {hero.headingMid}
-            <br />
-            {hero.headingSuffix}
+            <span className="text-brand">Chartered Accountants</span>{" "}
+            <span className="lg:block">for Individuals and Business Owners.</span>
           </h1>
 
+          <ScrollAnimate delay={0.2} y={24} className="mt-7 max-w-lg">
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Welcome to Alpha Digi AI Accountants — combining chartered expertise with AI-driven
+              insight so you can make smarter financial decisions every day.
+            </p>
+          </ScrollAnimate>
+
           <ScrollAnimate
-            delay={0.15}
+            delay={0.3}
             y={24}
-            className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center"
+            className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
           >
-            <div className="flex items-center gap-3">
-              <MotionLink href="/services">{hero.primaryCta}</MotionLink>
-              <MotionLink href="/contact" variant="ghost">
-                {hero.secondaryCta}
-              </MotionLink>
-            </div>
-            <p className="max-w-sm text-sm text-muted-foreground">{hero.subcopy}</p>
+            <MotionLink href="/#services" size="lg" className="gap-3">
+              See Our Services
+              <ArrowRight className="h-4 w-4" />
+            </MotionLink>
+            <MotionLink href="/#contact" variant="ghost" size="lg" className="gap-3 px-0 text-foreground">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card">
+                <Phone className="h-4 w-4 text-brand-strong" />
+              </span>
+              Contact Us
+            </MotionLink>
           </ScrollAnimate>
         </div>
-      </div>
 
-      <ScrollAnimate delay={0.1} className="mt-10">
-        <div className="relative overflow-hidden rounded-[2.5rem] shadow-soft">
-          <Parallax offset={80} direction="up">
+        <div className="pointer-events-none absolute right-0 bottom-0 w-[58%] sm:right-0 sm:w-[52%] lg:pointer-events-auto lg:relative lg:inset-auto lg:w-auto">
+          <div
+            ref={glowRef}
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-[18%] bottom-[4%] rounded-full bg-brand/20 blur-[2px] will-change-transform sm:inset-x-6 lg:top-[12%] lg:bottom-0"
+          />
+          <Parallax offset={26}>
             <img
-              src="/images/hero.png"
-              alt={hero.imageAlt}
-              width={1600}
-              height={1000}
-              className="h-[320px] w-full scale-125 object-cover sm:h-[460px] lg:h-[560px]"
+              ref={mobileImgRef}
+              src="/images/accountant-mobile.png"
+              alt="Smiling chartered accountant in a navy suit pointing upwards"
+              width={1024}
+              height={1536}
+              fetchPriority="high"
+              decoding="async"
+              className="relative mx-auto block h-[380px] w-full max-w-full object-contain object-bottom will-change-transform sm:h-[520px] lg:hidden"
+            />
+            <img
+              ref={desktopImgRef}
+              src="/images/accountant.png"
+              alt="Smiling chartered accountant in a navy suit pointing upwards"
+              width={1024}
+              height={1536}
+              fetchPriority="high"
+              decoding="async"
+              className="relative mx-auto hidden h-[620px] w-auto object-contain will-change-transform lg:block"
             />
           </Parallax>
-
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-
-          <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-3 rounded-full border border-white/20 bg-ink/70 px-4 py-2 backdrop-blur-md">
-            <div className="flex -space-x-2">
-              {[0, 1, 2, 3].map((i) => (
-                <span
-                  key={i}
-                  className="h-6 w-6 rounded-full border border-ink bg-brand/80"
-                  style={{ opacity: 1 - i * 0.15 }}
-                />
-              ))}
-            </div>
-            <span className="text-xs font-medium text-surface">{hero.badgeYears}</span>
-          </div>
-
-          <div className="pointer-events-none absolute right-5 bottom-5 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-xs font-medium text-surface backdrop-blur-md">
-            {hero.badgeCredential}
-          </div>
         </div>
-      </ScrollAnimate>
+      </div>
     </section>
   );
 }

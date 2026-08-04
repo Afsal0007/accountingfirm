@@ -4,16 +4,16 @@
  */
 export const siteContent = {
   brand: {
-    name: "Alpha Digi AI",
+    name: "Alpha Digi AI Accountants",
     phone: "020 3916 5680",
     email: "info@adaaccountants.uk",
     hours: "Mon – Fri, 9AM – 5PM",
   },
   nav: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home", href: "/#top" },
+    { label: "Services", href: "/#services" },
+    { label: "About Us", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
   ],
   hero: {
     eyebrow:
@@ -27,7 +27,7 @@ export const siteContent = {
     secondaryCta: "Contact Us",
     badgeYears: "12 Years of expertise",
     badgeCredential: "ICAEW Chartered Accountants",
-    imageAlt: "Canary Wharf financial district skyline at sunset",
+    imageAlt: "London city skyline at sunset",
   },
   about: {
     eyebrow: "We are Alpha Digi AI",

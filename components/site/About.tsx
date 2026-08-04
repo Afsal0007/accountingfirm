@@ -1,65 +1,52 @@
 import { MotionLink } from "@/components/motion/MotionLink";
 import { Parallax } from "@/components/motion/Parallax";
 import { ScrollAnimate } from "@/components/motion/ScrollAnimate";
-import { siteContent } from "@/content/placeholder";
 
-export interface AboutProps {
-  /** Home teaser links to /about; page mode focuses on contact. */
-  variant?: "home" | "page";
-}
-
-export function About({ variant = "home" }: AboutProps) {
-  const { about } = siteContent;
-  const isHome = variant === "home";
-
+export function About() {
   return (
-    <section id={isHome ? undefined : "about-overview"} className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-12">
+    <section id="about" className="mx-auto w-full max-w-7xl scroll-mt-24 px-6 py-20 lg:px-12">
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <ScrollAnimate>
           <div className="relative overflow-hidden rounded-[2.5rem] shadow-soft">
-            <Parallax offset={70} direction="up">
+            <Parallax offset={30}>
               <img
-                src="/images/about.png"
-                alt={about.imageAlt}
+                src="/images/acc-bridge.jpg"
+                alt="Tower Bridge over the River Thames at dusk"
                 width={1200}
                 height={900}
                 loading="lazy"
-                className="h-[320px] w-full scale-125 object-cover sm:h-[420px]"
+                className="h-[320px] w-full scale-110 object-cover sm:h-[420px]"
               />
             </Parallax>
             <div className="pointer-events-none absolute bottom-5 left-5 rounded-3xl border border-white/20 bg-ink/70 px-5 py-3 backdrop-blur-md">
-              <p className="font-display text-3xl font-semibold text-brand">{about.statNumber}</p>
-              <p className="text-xs text-surface/70">{about.statLabel}</p>
+              <p className="font-display text-3xl font-semibold text-brand">12</p>
+              <p className="text-xs text-surface/70">Years of expertise</p>
             </div>
           </div>
         </ScrollAnimate>
 
         <ScrollAnimate delay={0.15}>
-          <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">{about.eyebrow}</p>
+          <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">
+            We are Alpha Digi AI
+          </p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            {about.heading}
+            A new firm led by a Big 4 experienced <span className="text-brand">ICAEW member</span>.
           </h2>
-          {about.paragraphs.map((paragraph, index) => (
-            <p key={index} className="mt-4 text-sm leading-relaxed text-muted-foreground first:mt-5">
-              {paragraph}
-            </p>
-          ))}
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            Looking for a reliable, forward-thinking accountant? With 12 years of experience handling
+            listed, non-listed and charity clients, we proudly support new businesses, charity trusts
+            and individuals through ongoing change. Whether you&apos;re launching a new venture or
+            managing an established company, our team guides you every step of the way.
+          </p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            It&apos;s not just about numbers — it&apos;s about knowing your business inside out and
+            helping it grow.
+          </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            {isHome ? (
-              <>
-                <MotionLink href="/about">{about.primaryCta}</MotionLink>
-                <MotionLink href="/contact" variant="ghost">
-                  {about.secondaryCta}
-                </MotionLink>
-              </>
-            ) : (
-              <>
-                <MotionLink href="/services">Explore our services</MotionLink>
-                <MotionLink href="/contact" variant="ghost">
-                  {about.secondaryCta}
-                </MotionLink>
-              </>
-            )}
+            <MotionLink href="/#about">More about us</MotionLink>
+            <MotionLink href="/#contact" variant="ghost">
+              Make an appointment
+            </MotionLink>
           </div>
         </ScrollAnimate>
       </div>

@@ -6,10 +6,10 @@ import { Testimonials } from "@/components/site/Testimonials";
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="top">
       <Hero />
-      <About variant="home" />
-      <Services showViewAll />
+      <About />
+      <Services />
       <WhyChoose />
       <Testimonials />
     </main>

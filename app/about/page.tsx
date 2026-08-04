@@ -23,7 +23,7 @@ export default function AboutPage() {
         primaryCta={{ label: "Make an appointment", href: "/contact" }}
         secondaryCta={{ label: "Our services", href: "/services" }}
       />
-      <About variant="page" />
+      <About />
       <AboutStory />
       <AboutValues />
       <WhyChoose />
