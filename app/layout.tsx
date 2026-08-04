@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Sora, Manrope } from "next/font/google";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { ScrollTriggerRefresh } from "@/components/motion/ScrollTriggerRefresh";
 import "./globals.css";
 
 const sora = Sora({
@@ -15,14 +18,23 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "[Business Name]",
-  description: "[Meta description placeholder — swap in content/placeholder.ts]",
+  title: {
+    default: "Alpha Digi AI Accountants",
+    template: `%s | Alpha Digi AI`,
+  },
+  description:
+    "Chartered Accountants for individuals and business owners — combining chartered expertise with AI-driven insight.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sora.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <ScrollTriggerRefresh />
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

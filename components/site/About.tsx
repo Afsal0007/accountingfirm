@@ -1,24 +1,30 @@
-import { MotionButton } from "@/components/motion/MotionButton";
+import { MotionLink } from "@/components/motion/MotionLink";
 import { Parallax } from "@/components/motion/Parallax";
 import { ScrollAnimate } from "@/components/motion/ScrollAnimate";
 import { siteContent } from "@/content/placeholder";
 
-export function About() {
+export interface AboutProps {
+  /** Home teaser links to /about; page mode focuses on contact. */
+  variant?: "home" | "page";
+}
+
+export function About({ variant = "home" }: AboutProps) {
   const { about } = siteContent;
+  const isHome = variant === "home";
 
   return (
-    <section id="about" className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-12">
+    <section id={isHome ? undefined : "about-overview"} className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-12">
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <ScrollAnimate>
           <div className="relative overflow-hidden rounded-[2.5rem] shadow-soft">
-            <Parallax offset={30}>
+            <Parallax offset={70} direction="up">
               <img
-                src="https://placehold.co/1200x900/1a1712/d4a94a?text=About+Image"
+                src="/images/about.png"
                 alt={about.imageAlt}
                 width={1200}
                 height={900}
                 loading="lazy"
-                className="h-[320px] w-full scale-110 object-cover sm:h-[420px]"
+                className="h-[320px] w-full scale-125 object-cover sm:h-[420px]"
               />
             </Parallax>
             <div className="pointer-events-none absolute bottom-5 left-5 rounded-3xl border border-white/20 bg-ink/70 px-5 py-3 backdrop-blur-md">
@@ -39,8 +45,21 @@ export function About() {
             </p>
           ))}
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <MotionButton>{about.primaryCta}</MotionButton>
-            <MotionButton variant="ghost">{about.secondaryCta}</MotionButton>
+            {isHome ? (
+              <>
+                <MotionLink href="/about">{about.primaryCta}</MotionLink>
+                <MotionLink href="/contact" variant="ghost">
+                  {about.secondaryCta}
+                </MotionLink>
+              </>
+            ) : (
+              <>
+                <MotionLink href="/services">Explore our services</MotionLink>
+                <MotionLink href="/contact" variant="ghost">
+                  {about.secondaryCta}
+                </MotionLink>
+              </>
+            )}
           </div>
         </ScrollAnimate>
       </div>

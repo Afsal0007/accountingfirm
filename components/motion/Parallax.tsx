@@ -9,15 +9,26 @@ export interface ParallaxProps {
   children: ReactNode;
   /** Pixels of vertical travel across the scroll range. */
   offset?: number;
+  /**
+   * Scroll-down motion of the content.
+   * - `up` — scene drifts upward (buildings / sun rise through the frame)
+   * - `down` — scene drifts downward
+   */
+  direction?: "up" | "down";
   className?: string;
 }
 
 /**
- * Translates its children slightly against the scroll direction.
+ * Translates its children against the scroll direction.
  * GSAP ScrollTrigger `scrub` equivalent of the original
  * Framer Motion `useScroll` + `useTransform` parallax.
  */
-export function Parallax({ children, offset = 60, className }: ParallaxProps) {
+export function Parallax({
+  children,
+  offset = 60,
+  direction = "down",
+  className,
+}: ParallaxProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 
@@ -28,11 +39,14 @@ export function Parallax({ children, offset = 60, className }: ParallaxProps) {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reducedMotion) return;
 
+      const fromY = direction === "up" ? offset : -offset;
+      const toY = direction === "up" ? -offset : offset;
+
       gsap.fromTo(
         innerRef.current,
-        { y: -offset },
+        { y: fromY },
         {
-          y: offset,
+          y: toY,
           ease: "none",
           scrollTrigger: {
             trigger: wrapperRef.current,
@@ -43,12 +57,14 @@ export function Parallax({ children, offset = 60, className }: ParallaxProps) {
         },
       );
     },
-    { scope: wrapperRef, dependencies: [offset] },
+    { scope: wrapperRef, dependencies: [offset, direction] },
   );
 
   return (
     <div ref={wrapperRef} className={cn("relative overflow-hidden", className)}>
-      <div ref={innerRef}>{children}</div>
+      <div ref={innerRef} className="will-change-transform">
+        {children}
+      </div>
     </div>
   );
 }

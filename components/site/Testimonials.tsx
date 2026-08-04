@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { Quote } from "lucide-react";
 import { gsap, EASE_OUT } from "@/lib/gsap";
-import { MotionButton } from "@/components/motion/MotionButton";
+import { MotionLink } from "@/components/motion/MotionLink";
 import { ScrollAnimate } from "@/components/motion/ScrollAnimate";
 import { siteContent } from "@/content/placeholder";
 
@@ -36,7 +36,7 @@ export function Testimonials() {
   );
 
   return (
-    <section id="testimonials" className="py-20">
+    <section className="py-20">
       <ScrollAnimate className="mx-auto max-w-2xl px-6 text-center">
         <p className="text-xs font-semibold tracking-[0.2em] text-brand uppercase">{testimonials.eyebrow}</p>
         <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -65,7 +65,7 @@ export function Testimonials() {
 
       <ScrollAnimate delay={0.1} className="mt-10 flex flex-col items-center gap-3 px-6 text-center">
         <p className="text-sm text-muted-foreground">{testimonials.note}</p>
-        <MotionButton>{testimonials.cta}</MotionButton>
+        <MotionLink href="/contact">{testimonials.cta}</MotionLink>
       </ScrollAnimate>
     </section>
   );

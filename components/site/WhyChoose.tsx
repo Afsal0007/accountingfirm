@@ -1,5 +1,5 @@
 import { Award, HeartHandshake, LineChart, type LucideIcon } from "lucide-react";
-import { MotionButton } from "@/components/motion/MotionButton";
+import { MotionLink } from "@/components/motion/MotionLink";
 import { Parallax } from "@/components/motion/Parallax";
 import { ScrollAnimate } from "@/components/motion/ScrollAnimate";
 import { siteContent } from "@/content/placeholder";
@@ -49,7 +49,7 @@ export function WhyChoose() {
             </div>
 
             <ScrollAnimate delay={0.2} className="mt-12 flex flex-col items-center gap-4 sm:flex-row">
-              <MotionButton>{whyChoose.cta}</MotionButton>
+              <MotionLink href="/contact">{whyChoose.cta}</MotionLink>
               <p className="text-sm text-surface/60">{whyChoose.ctaNote}</p>
             </ScrollAnimate>
           </div>

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, EASE_OUT } from "@/lib/gsap";
-import { MotionButton } from "@/components/motion/MotionButton";
+import { MotionLink } from "@/components/motion/MotionLink";
 import { Parallax } from "@/components/motion/Parallax";
 import { ScrollAnimate } from "@/components/motion/ScrollAnimate";
 import { siteContent } from "@/content/placeholder";
@@ -47,8 +47,10 @@ export function Hero() {
             className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center"
           >
             <div className="flex items-center gap-3">
-              <MotionButton>{hero.primaryCta}</MotionButton>
-              <MotionButton variant="ghost">{hero.secondaryCta}</MotionButton>
+              <MotionLink href="/services">{hero.primaryCta}</MotionLink>
+              <MotionLink href="/contact" variant="ghost">
+                {hero.secondaryCta}
+              </MotionLink>
             </div>
             <p className="max-w-sm text-sm text-muted-foreground">{hero.subcopy}</p>
           </ScrollAnimate>
@@ -57,13 +59,13 @@ export function Hero() {
 
       <ScrollAnimate delay={0.1} className="mt-10">
         <div className="relative overflow-hidden rounded-[2.5rem] shadow-soft">
-          <Parallax offset={40}>
+          <Parallax offset={80} direction="up">
             <img
-              src="https://placehold.co/1600x1000/1a1712/d4a94a?text=Hero+Image"
+              src="/images/hero.png"
               alt={hero.imageAlt}
               width={1600}
               height={1000}
-              className="h-[320px] w-full scale-110 object-cover sm:h-[460px] lg:h-[560px]"
+              className="h-[320px] w-full scale-125 object-cover sm:h-[460px] lg:h-[560px]"
             />
           </Parallax>
 
